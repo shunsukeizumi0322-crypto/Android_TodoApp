@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 最初の画面(メニュー) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/textTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="IoT講義(Android版)"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textMyId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textTitle" />
+
+        <!-- 第1回 -->
+        <TextView
+            android:id="@+id/textDay1Header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="第1回 IoTシステムの構成とクラウド連携"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textMyId" />
+
+        <Button
+            android:id="@+id/btnDay1PubSub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="演習1・2 送る・受け取る"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textDay1Header" />
+
+        <Button
+            android:id="@+id/btnDay1Json"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="演習3 JSONで送る"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnDay1PubSub" />
+
+        <!-- 第2回 -->
+        <TextView
+            android:id="@+id/textDay2Header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="第2回 センサ情報の取得・表示とクラウド接続"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnDay1Json" />
+
+        <Button
+            android:id="@+id/btnDay2Sensor"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="演習1・2 センサの取得とグラフ"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textDay2Header" />
+
+        <Button
+            android:id="@+id/btnDay2Iot"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="演習3・総合課題 デバイスとダッシュボード"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnDay2Sensor" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

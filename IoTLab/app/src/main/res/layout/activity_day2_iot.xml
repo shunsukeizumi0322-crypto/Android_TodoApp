@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 第2回 演習3・総合課題: デバイス部(上)とダッシュボード部(下) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/textConnState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="クラウド: 未接続"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- ===== デバイス部(背景色つきの枠) ===== -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/panelDevice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#E6F4F1"
+            android:padding="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textConnState">
+
+            <TextView
+                android:id="@+id/textDevTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="デバイス部(このスマホ)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/textMyId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textDevTitle" />
+
+            <!-- 左: 送信中の値 -->
+            <TextView
+                android:id="@+id/labelDevSend"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="送信中の値(2秒ごと)"
+                app:layout_constraintEnd_toStartOf="@id/viewDevLed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textMyId" />
+
+            <TextView
+                android:id="@+id/textDevTemp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="--"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="@id/labelDevSend"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/labelDevSend" />
+
+            <TextView
+                android:id="@+id/textDevLux"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="--"
+                app:layout_constraintEnd_toEndOf="@id/labelDevSend"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textDevTemp" />
+
+            <!-- 右: LED -->
+            <View
+                android:id="@+id/viewDevLed"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/labelDevSend" />
+
+            <TextView
+                android:id="@+id/textDevLed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OFF"
+                app:layout_constraintEnd_toEndOf="@id/viewDevLed"
+                app:layout_constraintStart_toStartOf="@id/viewDevLed"
+                app:layout_constraintTop_toBottomOf="@id/viewDevLed" />
+
+            <!-- 左右どちらか下にある方の、さらに下に置くための目印 -->
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/barrierDev"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="textDevLux,textDevLed" />
+
+            <CheckBox
+                android:id="@+id/checkTorch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="実機のライトもLEDとして点ける"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/barrierDev" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ===== ダッシュボード部(背景色つきの枠) ===== -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/panelDash"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#FDF1E6"
+            android:padding="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/panelDevice">
+
+            <TextView
+                android:id="@+id/textDashTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ダッシュボード部"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- 操作する相手: [入力欄] [切替] -->
+            <TextView
+                android:id="@+id/labelTarget"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="操作する相手:"
+                app:layout_constraintBaseline_toBaselineOf="@id/editTarget"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/editTarget"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                app:layout_constraintEnd_toStartOf="@id/btnTarget"
+                app:layout_constraintStart_toEndOf="@id/labelTarget"
+                app:layout_constraintTop_toBottomOf="@id/textDashTitle" />
+
+            <Button
+                android:id="@+id/btnTarget"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="切替"
+                app:layout_constraintBaseline_toBaselineOf="@id/editTarget"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/textDashStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="相手: 不明"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/editTarget" />
+
+            <!-- 見出し4つを横に均等に並べる(チェーン) -->
+            <TextView
+                android:id="@+id/labelDashTemp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="温度(℃)"
+                app:layout_constraintEnd_toStartOf="@id/labelDashHum"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textDashStatus" />
+
+            <TextView
+                android:id="@+id/labelDashHum"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="湿度(%)"
+                app:layout_constraintEnd_toStartOf="@id/labelDashLux"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/labelDashTemp"
+                app:layout_constraintTop_toTopOf="@id/labelDashTemp" />
+
+            <TextView
+                android:id="@+id/labelDashLux"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="照度(lx)"
+                app:layout_constraintEnd_toStartOf="@id/labelDashLed"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/labelDashHum"
+                app:layout_constraintTop_toTopOf="@id/labelDashTemp" />
+
+            <TextView
+                android:id="@+id/labelDashLed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="LED"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/labelDashLux"
+                app:layout_constraintTop_toTopOf="@id/labelDashTemp" />
+
+            <!-- 値は、それぞれの見出しの真下にそろえる -->
+            <TextView
+                android:id="@+id/textDashTemp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="--"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@id/labelDashTemp"
+                app:layout_constraintStart_toStartOf="@id/labelDashTemp"
+                app:layout_constraintTop_toBottomOf="@id/labelDashTemp" />
+
+            <TextView
+                android:id="@+id/textDashHum"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="--"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@id/labelDashHum"
+                app:layout_constraintStart_toStartOf="@id/labelDashHum"
+                app:layout_constraintTop_toBottomOf="@id/labelDashHum" />
+
+            <TextView
+                android:id="@+id/textDashLux"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="--"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@id/labelDashLux"
+                app:layout_constraintStart_toStartOf="@id/labelDashLux"
+                app:layout_constraintTop_toBottomOf="@id/labelDashLux" />
+
+            <View
+                android:id="@+id/viewDashLed"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                app:layout_constraintEnd_toEndOf="@id/labelDashLed"
+                app:layout_constraintStart_toStartOf="@id/labelDashLed"
+                app:layout_constraintTop_toBottomOf="@id/labelDashLed" />
+
+            <TextView
+                android:id="@+id/textDashLed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--"
+                app:layout_constraintEnd_toEndOf="@id/labelDashLed"
+                app:layout_constraintStart_toStartOf="@id/labelDashLed"
+                app:layout_constraintTop_toBottomOf="@id/viewDashLed" />
+
+            <!-- 4列のうち一番下にあるものの、さらに下に置くための目印 -->
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/barrierDash"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="textDashTemp,textDashHum,textDashLux,textDashLed" />
+
+            <com.example.iotlab.LineChartView
+                android:id="@+id/chart"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/barrierDash" />
+
+            <!-- ボタン3つを横に均等に並べる(チェーン) -->
+            <Button
+                android:id="@+id/btnLedOn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="LED ON"
+                app:layout_constraintEnd_toStartOf="@id/btnLedOff"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/chart" />
+
+            <Button
+                android:id="@+id/btnLedOff"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="LED OFF"
+                app:layout_constraintEnd_toStartOf="@id/btnHeat"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/btnLedOn"
+                app:layout_constraintTop_toTopOf="@id/btnLedOn" />
+
+            <Button
+                android:id="@+id/btnHeat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="温度↑"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/btnLedOff"
+                app:layout_constraintTop_toTopOf="@id/btnLedOn" />
+
+            <CheckBox
+                android:id="@+id/checkAuto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="自動制御(RuleEngine)を使う"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnLedOn" />
+
+            <TextView
+                android:id="@+id/labelAlerts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="通知(alert)"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/checkAuto" />
+
+            <TextView
+                android:id="@+id/textAlerts"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="#C62828"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/labelAlerts" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ===== ログ ===== -->
+        <TextView
+            android:id="@+id/labelLog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="ログ"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/panelDash" />
+
+        <TextView
+            android:id="@+id/textLog"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="#1E1E1E"
+            android:fontFamily="monospace"
+            android:minHeight="120dp"
+            android:padding="8dp"
+            android:textColor="#B5F5B5"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelLog" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

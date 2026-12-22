@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 第2回 演習1・2: センサの取得とグラフ -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/textTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="演習1・2 センサの取得とグラフ"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 見出し3つを横に均等に並べる(チェーン) -->
+        <TextView
+            android:id="@+id/labelTemp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="温度(℃)"
+            app:layout_constraintEnd_toStartOf="@id/labelHum"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textTitle" />
+
+        <TextView
+            android:id="@+id/labelHum"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="湿度(%)"
+            app:layout_constraintEnd_toStartOf="@id/labelLux"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/labelTemp"
+            app:layout_constraintTop_toTopOf="@id/labelTemp" />
+
+        <TextView
+            android:id="@+id/labelLux"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="照度(lx)"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/labelHum"
+            app:layout_constraintTop_toTopOf="@id/labelTemp" />
+
+        <!-- 値は、それぞれの見出しの真下にそろえる -->
+        <TextView
+            android:id="@+id/textTemp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="--"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@id/labelTemp"
+            app:layout_constraintStart_toStartOf="@id/labelTemp"
+            app:layout_constraintTop_toBottomOf="@id/labelTemp" />
+
+        <TextView
+            android:id="@+id/textHum"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="--"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@id/labelHum"
+            app:layout_constraintStart_toStartOf="@id/labelHum"
+            app:layout_constraintTop_toBottomOf="@id/labelHum" />
+
+        <TextView
+            android:id="@+id/textLux"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="--"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@id/labelLux"
+            app:layout_constraintStart_toStartOf="@id/labelLux"
+            app:layout_constraintTop_toBottomOf="@id/labelLux" />
+
+        <TextView
+            android:id="@+id/textWarning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="18sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textTemp" />
+
+        <TextView
+            android:id="@+id/labelChart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="温度のグラフ(直近60秒)"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textWarning" />
+
+        <!-- 自作のグラフ部品 -->
+        <com.example.iotlab.LineChartView
+            android:id="@+id/chart"
+            android:layout_width="0dp"
+            android:layout_height="220dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelChart" />
+
+        <Button
+            android:id="@+id/btnHeat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="温度を上げる(テスト)"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/chart" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
